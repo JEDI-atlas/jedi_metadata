@@ -101,6 +101,14 @@ while read -r study; do  # for each study
         !($7 in map) {map[$7] = ++count}
         {print $0, map[$7]}' output/${study}/ena_run_metadata.tsv > output/${study}/ena_run_metadata_group.tsv
 
+
+    # Message if more than 2 groups
+    nb_group=$(cut -f14 output/${study}/ena_run_metadata_group.tsv | sort -u | wc -l)
+    if [ $nb_group -gt 2 ]; then
+        echo "At least 2 sequencing technologies were used in this study."
+        echo "Check quality bins before running ampliseq."
+    fi
+
 done
 
 rm output/*/ena_run_metadata.tsv
