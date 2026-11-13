@@ -963,7 +963,7 @@ def main(input_path, output_path, sample_column, checkpoint_file=None,
  
     log.info("Merging Pass 1 + Pass 2 results...")
     records = []
-    all_raw_attrs = {}
+    #all_raw_attrs = {}
     for acc in accessions:
         bulk_row = bulk_results.get(acc, {})
         deep_row = deep_results.get(acc, {})
@@ -1012,7 +1012,7 @@ def main(input_path, output_path, sample_column, checkpoint_file=None,
         rec["ENA_env_medium"] = matched.get("env_medium")
         rec["ENA_sample_alias"] = bulk_row.get("sample_alias") or raw_attrs.get("__alias")
         rec["ENA_sample_title"] = bulk_row.get("sample_title") or raw_attrs.get("__title")
-        all_raw_attrs[acc] = raw_attrs
+        #all_raw_attrs[acc] = raw_attrs
         records.append(rec)
  
     ena_df = pd.DataFrame(records)
@@ -1024,8 +1024,8 @@ def main(input_path, output_path, sample_column, checkpoint_file=None,
     merged.to_csv(output_path, index=False, sep="\t")
  
     raw_attrs_path = str(Path(output_path).with_suffix("")) + "_raw_attributes.json"
-    with open(raw_attrs_path, "w") as f:
-        json.dump(all_raw_attrs, f)
+    #with open(raw_attrs_path, "w") as f:
+    #    json.dump(all_raw_attrs, f)
     log.info(f"Raw ENA attributes for all samples saved separately to {raw_attrs_path} "
              f"(keyed by accession) - not included in the main table.")
  
