@@ -19,39 +19,36 @@
 # Retrieve the metadata
 ###########################################
 
+# Download the biosamples ID
 
-# Add the column Link to download project information then download the files to biosamples folder
+#Add the links 
 awk -F '\t' -v OFS='\t' '
     NR==1 { print $0, "Link"; next}
     {print $0, "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=" $1 "&result=read_run&format=tsv&fields=sample_accession&limit=0"
     }' input/studies.tsv > input/studies_links.tsv
 
-# Download the biosamples ID (sample_accession and run_accession) from ena ebi 
+#download runs and samples accession from ena ebi 
 if [ ! -d "biosamples" ]; then
     mkdir biosamples
     awk -F '\t' 'NR>1 {print $1, $2, $3}' input/studies_links.tsv | xargs -n3 sh -c 'wget -O "biosamples/$2_$1.tsv" "$3"' _ 
 fi
-#rm input/studies.tsv
 
 
 
-# Make input samplesheets - for metadata and main workflows
-
-[ ! -d "input_workflow" ] && mkdir input_workflow
+# Make the metadata retrieval input samplesheets
 
 awk -F '\t' 'NR>1 { print $2 }' input/studies_links.tsv | sort -u | \
 while read -r study; do
+
     echo $study
+
     # Regroup all the biosamples of all the bioprojects listed for the study - files renamed <studyID>.tsv
     find ./biosamples/${study}_*.tsv -exec awk 'NR==1 || FNR!=1' {} + > ./biosamples/${study}.tsv 
 
     # Retrieve the unique sample accessions for Taylor's scripts (to avoid duplicated lines)
     awk -F '\t' 'NR==1 {print $2} NR>1 { print $2 | "sort -u" }' biosamples/${study}.tsv > biosamples/${study}-sample.tsv
-  
-    # Make the input samplesheets of the jedi workflow
-    awk -F '\t' 'NR>1 {print $1}' biosamples/${study}.tsv > input_workflow/${study}_samplesheet.tsv
-    rm biosamples/${study}.tsv
 
+    #rm biosamples/${study}.tsv
 done 
 
 rm biosamples/*_*.tsv
@@ -76,7 +73,7 @@ module load python/3.12
 [ ! -d "output" ] && mkdir output
 
 awk -F '\t' 'NR>1 { print $2 }' input/studies_links.tsv | sort -u | \
-while read -r study; do  # for each study
+while read -r study; do
 
     echo $study
 
@@ -88,32 +85,29 @@ while read -r study; do  # for each study
         --reference-dir input/geo_info --sample-column "sample_accession"
 
     # Run metadata retrieval step
-    #Utiliser ena_sample_metadata comme input pour avoir une table avec toutes les colonnes directement ?
     python3 scripts/extract_ena_run_metadata.py --input biosamples/${study}-sample.tsv \
         --output output/${study}/ena_run_metadata.tsv \
         --sample-column "sample_accession"
 
-    # Add column Group to ena_run_metadata.tsv to indicate which seqtech
-    #For now, one group per seq tech but
-    #sometimes more than one seq tech in a group
+    # Add column Group to ena_run_metadata.tsv to indicate which seq tech (if more than one)
+    #For now, one group per seq tech but sometimes more than one seq tech in a group (at some point)
     awk -F'\t' 'BEGIN {OFS="\t"} 
         NR==1 {print $0, "Group"; next} 
         !($7 in map) {map[$7] = ++count}
         {print $0, map[$7]}' output/${study}/ena_run_metadata.tsv > output/${study}/ena_run_metadata_group.tsv
+    
+    # Add parameters files - one per group in each study folder
+    nb_group=$(awk -F '\t' 'NR>1 {print $14}' output/${study}/ena_run_metadata_group.tsv | sort -u | wc -l)
+    
+    echo "There was/were ${nb_group} sequencing technology/ies used in this study."
+    echo "Check quality bins and modify parameters files accordingly before running ampliseq."
 
-
-    # Message if more than 2 groups
-    nb_group=$(cut -f14 output/${study}/ena_run_metadata_group.tsv | sort -u | wc -l)
-    if [ $nb_group -gt 2 ]; then
-        echo "At least 2 sequencing technologies were used in this study."
-        echo "Check quality bins before running ampliseq."
-    fi
+    for ((i = 1; i <= nb_group; i++)); do
+        cp input/params_ampliseq.yaml output/${study}/params_ampliseq_g${i}.yaml
+        echo -e "\n# Sequencing input - Relevant quality bins to write manually\n#binned_quality: " \
+        >> output/${study}/params_ampliseq_g${i}.yaml
+    done
 
 done
 
 rm output/*/ena_run_metadata.tsv
-
-
-
-# Add parameters file
-
