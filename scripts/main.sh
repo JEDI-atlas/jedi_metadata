@@ -4,15 +4,15 @@
 # Script to retrieve the metadata of some studies from the studies IDs and their associated project(s).
 
 
-# Input:
-#Tabulated separated file containing a column of project IDs and a column of study IDs.
+# Input: input/studies.tsv
+#Tabulated separated file containing a column of project IDs and a column of study IDs (in that order).
 #If there is more than one project in the same study, the study ID must be repeated for each project in it.
 
 # Outputs, per study: 
-#samplesheet for the jedi workflow
 #ena_run_metadata.tsv
 #ena_sample_metadata.tsv
-#params_ampliseq.yaml ???
+#params_ampliseq_g<GROUP_NB>.yaml
+
 
 
 ###########################################
