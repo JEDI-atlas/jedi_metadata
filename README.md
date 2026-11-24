@@ -1,13 +1,30 @@
 # jedi_metadata
 
-Pre-processing steps to retrieve projects metadata, quality bins (and primers?)
+Pipeline to retrieve metadata associated to metabarcoding data produced with "JEDI", the universal primers (5'-GTGYCAGCMGCCGCGGTAA-3' and 926R (5'-CCGYCAATTYMTTTRAGTTT-3') [(Parada, Needham, & Fuhrman, 2016)](https://pubmed.ncbi.nlm.nih.gov/26271760/), targeting the V4-V5 region of the SSU rRNA gene.  
+
+Metadata available on ENA public database are fetched for every samples and runs of every projects listed in the input.  
+The country and a more precise location are deduced from the coordinates if they are not given but coordinates exist and added to the sample metadata.  
 
 # Input
-Tabulated-separated file (.tsv) containing a column of project IDs and a column of corresponding study IDs (in that order).  
-If there is more than one project in the same study, the study ID must be repeated for each project in it.  
+Tabulated-separated file (.tsv) containing the fields project IDs,corresponding study IDs and the links to the published paper to which the study refers (in that order).  
+If there is more than one project in the same study, the study ID and manuscript link must be repeated for each project in it.  
+The input file **studies_traceability.tsv** is versioned to make the link between made up studies names, the bio project accession IDs and the published papers.  
+
+Example:  
+**ProjectID    StudyID  Manuscript**  
+PRJEB123456  ABCD-1  __doi_link1__  
+PRJEB789123  ABCD-1  __doi_link1__  
+PRJNA123678  AZER-1  __doi_link2__  
+
 
 # Outputs
-For every study:    
+The outputs are versioned.  
+ 
+For every study the following files are produced:    
+
+- **params_ampliseq_G<group_number>.yaml**:  
+  One ampliseq parameter file per group (see column Group ena_run_metadata.tsv)  
+
 - **ena_run_metadata.tsv**:  
   Rows are runs (run_accession from ENA). Columns are metadata on these runs:  
   - sample_accession: SAMEAxxxxxx / SAMNxxxxxx (IDs from ENA or SRA)
@@ -64,12 +81,9 @@ For every study:
   - ENA_sample_alias
   - ENA_sample_title
 
-- **params_ampliseq_g<group_number>.yaml**:  
-  one ampliseq parameter file per group (see column Group ena_run_metadata.tsv)  
 
+## References
 
-# Steps
-1. Get the metadata (samples, runs)  
-2. Form groups depending on quality bins -> ampliseq parameters and subfolders  
-    Inside a project, different sequencing technologies with different type of binned qualities might have been used. When inferring ASVs with ampliseq, DADA2’s error model uses these quality scores. To set the quality bins appropriately (in ampliseq parameters), we retrieve the sequencing instrument model and creates groups when all the runs don't have the same quality bins inside of a study. 
-3. Add one parameter file per group in the studies folders 
+## Universal primers
+Parada AE, Needham DM, Fuhrman JA. Every base matters: assessing small subunit rRNA primers for marine microbiomes with mock communities, time series and global field samples. Environ Microbiol. 2016 May;18(5):1403-14. doi: 10.1111/1462-2920.13023. Epub 2015 Oct 14. PMID: 26271760.
+
