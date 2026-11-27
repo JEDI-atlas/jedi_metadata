@@ -5,7 +5,7 @@
 
 
 # Input: input/studies.tsv
-#Tabulated separated file containing a column of project IDs and a column of study IDs (in that order).
+#Tabulated separated file containing a column of project IDs and a column of study IDs and a column of manuscripts links (in that order).
 #If there is more than one project in the same study, the study ID must be repeated for each project in it.
 
 # Outputs, per study: 
@@ -30,7 +30,7 @@ awk -F '\t' -v OFS='\t' '
 #download runs and samples accession from ena ebi 
 if [ ! -d "biosamples" ]; then
     mkdir biosamples
-    awk -F '\t' 'NR>1 {print $1, $2, $3}' input/studies_links.tsv | xargs -n3 sh -c 'wget -O "biosamples/$2_$1.tsv" "$3"' _ 
+    awk -F '\t' 'NR>1 {print $1, $2, $4}' input/studies_links.tsv | xargs -n3 sh -c 'wget -O "biosamples/$2_$1.tsv" "$3"' _ 
 fi
 
 
@@ -103,9 +103,9 @@ while read -r study; do
     echo "Check quality bins and modify parameters files accordingly before running ampliseq."
 
     for ((i = 1; i <= nb_group; i++)); do
-        cp input/params_ampliseq.yaml output/${study}/params_ampliseq_g${i}.yaml
+        cp input/params_ampliseq.yaml output/${study}/params_ampliseq_G${i}.yaml
         echo -e "\n# Sequencing input - Relevant quality bins to write manually\n#binned_quality: " \
-        >> output/${study}/params_ampliseq_g${i}.yaml
+        >> output/${study}/params_ampliseq_G${i}.yaml
     done
 
 done

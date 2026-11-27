@@ -5,16 +5,19 @@ Pipeline to retrieve metadata associated to metabarcoding data produced with "JE
 Metadata available on ENA public database are fetched for every samples and runs of every projects listed in the input.  
 The country and a more precise location are deduced from the coordinates if they are not given but coordinates exist and added to the sample metadata.  
 
+
+![metadata pipeline flow chart](doc/metadata.excalidraw.png)
+
 # Input
 Tabulated-separated file (.tsv) containing the fields project IDs,corresponding study IDs and the links to the published paper to which the study refers (in that order).  
 If there is more than one project in the same study, the study ID and manuscript link must be repeated for each project in it.  
 The input file **studies_traceability.tsv** is versioned to make the link between made up studies names, the bio project accession IDs and the published papers.  
 
 Example:  
-**ProjectID    StudyID  Manuscript**  
-PRJEB123456  ABCD-1  __doi_link1__  
-PRJEB789123  ABCD-1  __doi_link1__  
-PRJNA123678  AZER-1  __doi_link2__  
+**ProjectID    StudyID  Manuscript  Notes**  
+PRJEB123456  ABCD-1  __doi_link1__    ...  
+PRJEB789123  ABCD-1  __doi_link1__    ...
+PRJNA123678  AZER-1  __doi_link2__    ...
 
 
 # Outputs
