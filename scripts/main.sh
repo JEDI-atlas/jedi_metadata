@@ -23,21 +23,21 @@
 
 #Add the links 
 awk -F '\t' -v OFS='\t' '
-    NR==1 { print $0, "Link"; next}
-    {print $0, "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=" $1 "&result=read_run&format=tsv&fields=sample_accession&limit=0"
+    NR==1 { print "Study_ID", "Data_accession", "Link"; next}
+    {print $1, $2, "https://www.ebi.ac.uk/ena/portal/api/filereport?accession="$2"&result=read_run&format=tsv&fields=sample_accession&limit=0"
     }' input/studies.tsv > input/studies_links.tsv
 
 #download runs and samples accession from ena ebi 
 if [ ! -d "biosamples" ]; then
     mkdir biosamples
-    awk -F '\t' 'NR>1 {print $1, $2, $4}' input/studies_links.tsv | xargs -n3 sh -c 'wget -O "biosamples/$2_$1.tsv" "$3"' _ 
+    awk -F '\t' 'NR>1 {print $1, $2, $3}' input/studies_links.tsv | xargs -n3 sh -c 'wget -O "biosamples/$1_$2.tsv" "$3"' _ 
 fi
 
 
 
 # Make the metadata retrieval input samplesheets
 
-awk -F '\t' 'NR>1 { print $2 }' input/studies_links.tsv | sort -u | \
+awk -F '\t' 'NR>1 { print $1 }' input/studies.tsv | sort -u | \
 while read -r study; do
 
     echo $study
@@ -72,7 +72,7 @@ module load python/3.12
 
 [ ! -d "output" ] && mkdir output
 
-awk -F '\t' 'NR>1 { print $2 }' input/studies_links.tsv | sort -u | \
+awk -F '\t' 'NR>1 { print $1 }' input/studies.tsv | sort -u | \
 while read -r study; do
 
     echo $study
