@@ -1,0 +1,15 @@
+Study_ID	Data_accession	Manuscript	Notes
+AGUI20-1	PRJNA498956	https://doi.org/10.1111/mec.15538	Discarded. Only 2 distinct biosamples and no sampling dates available. No primers in the fastq.
+CAVA19-1	PRJNA504462	https://doi.org/10.1093/femsec/fiz161	
+CAVA19-1	PRJNA505817	https://doi.org/10.1093/femsec/fiz161	
+CLAR24-1	PRJNA912313	https://doi.org/10.1017/S0954102023000408	
+DEUT24-1	PRJEB44683	https://doi.org/10.1038/s41467-023-44550-y	
+DHAL20-1	PRJNA454363	https://doi.org/10.1371/journal.pone.0221543	
+GONC22-1	PRJNA891270	https://doi.org/10.1007/s00203-022-03372-0	Discarded. Fastq already merged
+LABO23-1	PRJNA952168	https://doi.org/10.1038/s41467-023-37937-4	Discarded. Group 1 : Illumina MiSeq, quality scores only 3 and 30 in fastq.  Group 2 : Pacbio smrt sequell II long reads SINGLE
+LANG22-1	PRJEB39048	https://doi.org/10.1038/s43247-022-00441-6	
+LANG22-1	PRJEB38899	https://doi.org/10.1038/s43247-022-00441-6	
+MEST18-1	PRJEB27154	https://doi.org/10.1073/pnas.1802470115	
+MUKH24-1	PRJEB66298	https://doi.org/10.1186/s40793-024-00574-5	
+PHIL25-1	PRJEB72022	https://doi.org/10.1007/s11356-024-35658-9	
+ROUS25-1	PRJEB85975	https://doi.org/10.1186/s40793-025-00825-z	

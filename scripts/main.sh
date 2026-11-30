@@ -108,6 +108,7 @@ while read -r study; do
         >> output/${study}/params_ampliseq_G${i}.yaml
     done
 
-done
+    rm output/${study}/ena_run_metadata.tsv
+    mv output/${study}/ena_run_metadata_group.tsv output/${study}/ena_run_metadata.tsv
 
-rm output/*/ena_run_metadata.tsv
+done
