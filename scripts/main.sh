@@ -99,7 +99,7 @@ while read -r study; do
     # Add parameters files - one per group in each study folder
     nb_group=$(awk -F '\t' 'NR>1 {print $14}' output/${study}/ena_run_metadata_group.tsv | sort -u | wc -l)
     
-    echo "There was/were ${nb_group} sequencing technology/ies used in this study."
+    echo "${nb_group} sequencing technology/ies was/were used for this study."
     echo "Check quality bins and modify parameters files accordingly before running ampliseq."
 
     for ((i = 1; i <= nb_group; i++)); do
