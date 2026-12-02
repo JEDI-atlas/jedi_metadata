@@ -4,9 +4,13 @@
 # Script to retrieve the metadata of some studies from the studies IDs and their associated project(s).
 
 
-# Input: input/studies.tsv
-#Tabulated separated file containing a column of study IDs, a column of project IDs, a column of manuscripts links and notes (in that order).
+# Input:
+#Tabulated separated file containing a column of study IDs and a column of project IDs (in that order).
 #If there is more than one project in the same study, the study ID must be repeated for each project in it.
+
+# File studies_info.tsv:
+#Tabulated separated file containing a column of study IDs, a column of project IDs, a column of manuscripts links and a column of notes.
+
 
 # Outputs, per study: 
 #run_metadata.tsv
