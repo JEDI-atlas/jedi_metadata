@@ -1,4 +1,4 @@
-sample_accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
+Accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
 SAMEA115128976	SAMEA115128976_1	2	ERR12521902	ERX11897432	ILLUMINA	Illumina NovaSeq 6000	AMPLICON	METAGENOMIC	RANDOM	PAIRED	173925306	715742	1
 SAMEA115128976	SAMEA115128976_2	2	ERR13105794	ERX12477434	ILLUMINA	Illumina NovaSeq 6000	AMPLICON	METAGENOMIC	RANDOM	PAIRED	196186276	1371932	1
 SAMEA115128977	SAMEA115128977_1	2	ERR12521903	ERX11897433	ILLUMINA	Illumina NovaSeq 6000	AMPLICON	METAGENOMIC	RANDOM	PAIRED	200326770	824390	1

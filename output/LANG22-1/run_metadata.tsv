@@ -1,4 +1,4 @@
-sample_accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
+Accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
 SAMEA5996862	SAMEA5996862_1	1	ERR4244917	ERX4203711	ILLUMINA	Illumina HiSeq 2500	AMPLICON	METAGENOMIC	other	PAIRED	290107808	577904	1
 SAMEA5996865	SAMEA5996865_1	2	ERR10959874	ERX10398373	ILLUMINA	Illumina HiSeq 2500	AMPLICON	METAGENOMIC	other	PAIRED	167555050	667550	1
 SAMEA5996865	SAMEA5996865_2	2	ERR10959881	ERX10398380	ILLUMINA	Illumina HiSeq 2500	AMPLICON	METAGENOMIC	other	PAIRED	247599954	986454	1

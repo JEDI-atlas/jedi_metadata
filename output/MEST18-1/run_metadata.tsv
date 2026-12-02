@@ -1,4 +1,4 @@
-sample_accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
+Accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
 SAMEA4719605	SAMEA4719605_1	1	ERR2639105	ERX2655599	ILLUMINA	Illumina MiSeq	AMPLICON	GENOMIC	PCR	PAIRED	24525379	48908	1
 SAMEA4719606	SAMEA4719606_1	1	ERR2639106	ERX2655600	ILLUMINA	Illumina MiSeq	AMPLICON	GENOMIC	PCR	PAIRED	31841601	63471	1
 SAMEA4719607	SAMEA4719607_1	1	ERR2639107	ERX2655601	ILLUMINA	Illumina MiSeq	AMPLICON	GENOMIC	PCR	PAIRED	11780261	23478	1

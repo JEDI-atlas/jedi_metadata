@@ -1,4 +1,4 @@
-sample_accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
+Accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
 SAMEA8680520	SAMEA8680520_1	1	ERR5873597	ERX5517127	ILLUMINA	Illumina MiSeq	OTHER	METAGENOMIC	PCR	PAIRED	33531518	145082	1
 SAMEA8680521	SAMEA8680521_1	1	ERR5873598	ERX5517128	ILLUMINA	Illumina MiSeq	OTHER	METAGENOMIC	PCR	PAIRED	31937822	138168	1
 SAMEA8680522	SAMEA8680522_1	1	ERR5873599	ERX5517129	ILLUMINA	Illumina MiSeq	OTHER	METAGENOMIC	PCR	PAIRED	41942749	181518	1

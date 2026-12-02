@@ -1,4 +1,4 @@
-sample_accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
+Accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
 SAMN09005657	SAMN09005657_1	1	SRR7091533	SRX4020428	ILLUMINA	Illumina MiSeq	AMPLICON	METAGENOMIC	PCR	PAIRED	41162400	68604	1
 SAMN09005658	SAMN09005658_1	1	SRR7091534	SRX4020427	ILLUMINA	Illumina MiSeq	AMPLICON	METAGENOMIC	PCR	PAIRED	35872800	59788	1
 SAMN09005659	SAMN09005659_1	1	SRR7091535	SRX4020426	ILLUMINA	Illumina MiSeq	AMPLICON	METAGENOMIC	PCR	PAIRED	48067800	80113	1

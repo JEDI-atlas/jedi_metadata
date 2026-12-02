@@ -1,0 +1,35 @@
+DEUT24-1 sample file already exists.
+Country and location information already downloaded in input/geo_info
+DEUT24-1
+2026-12-02 16:29:11,565 [INFO] Using checkpoint file: ena_deep_checkpoint.jsonl
+2026-12-02 16:29:11,566 [INFO] Loading ./biosamples/DEUT24-1-sample.tsv
+2026-12-02 16:29:11,718 [INFO] 187 unique accessions to retrieve out of 187 rows.
+2026-12-02 16:29:26,692 [INFO] Geographic gap-filling enabled - loading reference data from input/geo_info
+2026-12-02 16:29:32,059 [INFO] Admin-0 countries: loaded 258 polygons, using name field 'ADMIN'.
+2026-12-02 16:29:34,069 [INFO] Admin-1 states/provinces: loaded 4596 polygons, using name field 'name'.
+2026-12-02 16:29:49,346 [INFO] World EEZ: loaded 285 polygons, using name field 'territory1'.
+2026-12-02 16:29:51,760 [INFO] Loaded 236978 places from cities500.txt.
+2026-12-02 16:29:51,855 [INFO] === Pass 1: bulk structured fetch ===
+2026-12-02 16:29:51,856 [INFO] Bulk fetch batch 1/1 (187 accessions)...
+2026-12-02 16:30:07,508 [INFO] Bulk fetch complete: 187/187 accessions returned data.
+2026-12-02 16:30:07,510 [INFO] === Pass 2: deep per-sample XML fetch (all samples, resumable) ===
+2026-12-02 16:30:07,852 [INFO] Resuming: 2192 accessions already completed successfully in ena_deep_checkpoint.jsonl (any previously-failed accessions will be retried).
+2026-12-02 16:30:07,852 [INFO] Deep fetch: 2192 already done, 0 remaining.
+2026-12-02 16:30:07,852 [INFO] Merging Pass 1 + Pass 2 results...
+2026-12-02 16:30:07,876 [INFO] === Geographic gap-filling (Country / Location from coordinates) ===
+2026-12-02 16:30:07,880 [INFO] 0 samples are missing Country and have valid coordinates.
+2026-12-02 16:30:07,881 [INFO] 187 samples are missing Location and have valid coordinates.
+2026-12-02 16:30:07,933 [INFO] Location: filled 7 / 187. 180 remain unresolved.
+2026-12-02 16:30:08,003 [INFO] Raw ENA attributes for all samples saved separately to output/DEUT24-1/sample_metadata_raw_attributes.json (keyed by accession) - not included in the main table.
+2026-12-02 16:30:08,003 [INFO] Done. 187 rows written to ./output/DEUT24-1/sample_metadata.tsv.
+2026-12-02 16:30:08,004 [INFO]   Latitude/Longitude populated for 187/187 rows.
+2026-12-02 16:30:08,004 [INFO]   Collection_date populated for 187/187 rows.
+2026-12-02 16:30:22,173 [INFO] Loading only the 'Accession' column from ./biosamples/DEUT24-1-sample.tsv (everything else in your table is left completely untouched).
+2026-12-02 16:30:22,190 [INFO] 187 unique sample accessions to retrieve run/experiment data for.
+2026-12-02 16:30:22,191 [INFO] Bulk fetch batch 1/1 (187 accessions)...
+2026-12-02 16:30:27,313 [INFO] Bulk fetch complete: 187 run(s) returned across 187 requested sample accession(s).
+2026-12-02 16:30:27,317 [INFO] Expanding to one output row per run...
+2026-12-02 16:30:27,372 [INFO] Done. 187 input samples expanded to 187 output rows (one per run). Saved to ./output/DEUT24-1/run_metadata.tsv (columns: ['Accession', 'Run_ID', 'N_runs', 'Run_accession', 'Experiment_accession', 'Instrument_platform', 'Instrument_model', 'Library_strategy', 'Library_source', 'Library_selection', 'Library_layout', 'Base_count', 'Read_count']).
+2026-12-02 16:30:27,372 [INFO]   Merge this into your master table on Accession - note this will fan out any sample with more than one run across multiple rows.
+2026-12-02 16:30:27,374 [INFO]   0 output row(s) belong to a sample with more than one run.
+1 sequencing technology was used for this study.

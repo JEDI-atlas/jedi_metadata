@@ -1,4 +1,4 @@
-sample_accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
+Accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
 SAMEA114464234	SAMEA114464234_1	1	ERR12091902	ERX11473025	ILLUMINA	Illumina MiSeq	AMPLICON	METAGENOMIC	PCR	PAIRED	15934256	80102	1
 SAMEA114464235	SAMEA114464235_1	1	ERR12091903	ERX11473026	ILLUMINA	Illumina MiSeq	AMPLICON	METAGENOMIC	PCR	PAIRED	23505767	118156	1
 SAMEA114464236	SAMEA114464236_1	1	ERR12091895	ERX11473018	ILLUMINA	Illumina MiSeq	AMPLICON	METAGENOMIC	PCR	PAIRED	19315954	96984	1

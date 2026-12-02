@@ -1,4 +1,4 @@
-sample_accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
+Accession	Run_ID	N_runs	Run_accession	Experiment_accession	Instrument_platform	Instrument_model	Library_strategy	Library_source	Library_selection	Library_layout	Base_count	Read_count	Group
 SAMEA117820039	SAMEA117820039_1	2	ERR14747389	ERX14148665	ILLUMINA	Illumina NovaSeq 6000	AMPLICON	METAGENOMIC	PCR	PAIRED	303763500	1215054	1
 SAMEA117820039	SAMEA117820039_2	2	ERR14747495	ERX14148771	ILLUMINA	Illumina NovaSeq 6000	AMPLICON	METAGENOMIC	PCR	PAIRED	121700500	486802	1
 SAMEA117820040	SAMEA117820040_1	2	ERR14747390	ERX14148666	ILLUMINA	Illumina NovaSeq 6000	AMPLICON	METAGENOMIC	PCR	PAIRED	661518500	2646074	1
