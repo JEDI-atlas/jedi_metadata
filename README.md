@@ -3,13 +3,11 @@
 This pipeline retrieves metadata available on the *ENA* public database and associated to metabarcoding data produced with "JEDI", the universal primers 515F-Y (5'-GTGYCAGCMGCCGCGGTAA) and 926R (5'-CCGYCAATTYMTTTRAGTTT) [(Parada, Needham, & Fuhrman, 2016)](https://pubmed.ncbi.nlm.nih.gov/26271760/).  
 It is associated with this [meta-workflow](https://github.com/JEDI-atlas/meta-workflow), also available on github.
 
-
-<figure>
-  <p align="center">
-  <img src="doc/metadata.excalidraw.png" alt="Metadata pipeline flowchart" />
-  <figcaption>Metadata workflow with one study. It is usually used for many studies simultaneously.</figcaption>
-</figure>
-
+<p align="center">
+    <img src="doc/metadata.excalidraw.png" alt="Metadata pipeline flowchart" width="60%">
+    <br>
+    <em>Metadata workflow with one study. It is usually used for many studies simultaneously.</em>
+</p>
 
 A study corresponds to one or more publicly available datasets of metabarcoding data, with an associated scientific publication so that the link can be made between the data and their authors.  
 
