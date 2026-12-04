@@ -1,10 +1,9 @@
 # JEDI metadata
 
-This pipeline retrieves metadata available on the *ENA* public database and associated to metabarcoding data produced with "JEDI", the universal primers 515F-Y (5'-GTGYCAGCMGCCGCGGTAA) and 926R (5'-CCGYCAATTYMTTTRAGTTT) [(Parada, Needham, & Fuhrman, 2016)](https://pubmed.ncbi.nlm.nih.gov/26271760/).  
-It is associated with this [meta-workflow](https://github.com/JEDI-atlas/meta-workflow), also available on github.
+This pipeline retrieves metadata available on the *ENA* public database and associated to metabarcoding data produced with "JEDI", the universal primers 515F-Y (5'-GTGYCAGCMGCCGCGGTAA) and 926R (5'-CCGYCAATTYMTTTRAGTTT) [(Parada, Needham, & Fuhrman, 2016)](https://pubmed.ncbi.nlm.nih.gov/26271760/). It is associated with this [meta-workflow](https://github.com/JEDI-atlas/meta-workflow), also available on github.
 
 <p align="center">
-    <img src="doc/metadata.excalidraw.png" alt="Metadata pipeline flowchart" width="60%">
+    <img src="doc/metadata.excalidraw.png" alt="Metadata pipeline flowchart">
     <br>
     <em>Metadata workflow with one study. It is usually used for many studies simultaneously.</em>
 </p>
@@ -33,9 +32,10 @@ To run the pipeline and get the metadata, the inputs must be:
 
 -  **input/params_ampliseq.yaml**: a template of nf-core ampliseq parameters  
 
--  **studies.tsv**: a tabulated-separated file containing the fields  
-  - study ID  
-  - associated project IDs  
+-  **studies.tsv**: a tabulated-separated file containing the fields
+    - study ID
+    - associated project IDs
+
 If there is more than one project in the same study, the study ID must be repeated for each project in it.  
 The study IDs correspond to the first four letters of the first author of the paper, followed by -1, -2, ... in case this author published more than one study that could be analysed by the meta-workflow.  
 
@@ -56,10 +56,11 @@ The input file **studies_info.tsv** is versioned to make the link between made u
 This table is meant to evolve, with more and more studies listed. When a study is removed from the analysis, its output is removed from the github repository but it stays in this table to keep track of what was already considered.  
 
 Example:  
-**StudyID  ProjectID   Manuscript    Notes**  
-ABCD-1    PRJEB123456  _doi_link1_    ...  
-ABCD-1    PRJEB789123  _doi_link1_    ...
-AZER-1    PRJNA123678  _doi_link2_    ...
+| StudyID | ProjectID | Manuscript | Notes |  
+| ------ | -------- | ----------- | --- |
+| ABCD-1 | PRJEB123 | _doi_link1_ | ... |
+| ABCD-1 | PRJEB789 | _doi_link1_ | ... |
+| AZER-1 | PRJNA123 | _doi_link2_ | ... |
 
 
 ## Outputs
